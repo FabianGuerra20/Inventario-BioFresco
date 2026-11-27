@@ -31,11 +31,30 @@ Sistema integral de gestión de inventario y trazabilidad desarrollado en **Djan
 - **Frontend:** HTML5, Bootstrap 5, JavaScript (Select2, Chart.js).
 
 
-## Instalación y Uso
+## Instalación y uso
 
-1. Clonar el repositorio.
+Requiere Python 3.12+ y MariaDB o MySQL.
+
+1. Clonar el repositorio y crear un entorno virtual.
 2. Instalar dependencias: `pip install -r requirements.txt`.
-3. Crear la base de datos `BIOFRESCO` en MariaDB y configurar las credenciales.
-4. Ejecutar migraciones (`python manage.py migrate`).
-5. Crear superusuario y asignar roles a usuarios de prueba.
-6. Iniciar servidor: `python manage.py runserver`.
+3. Crear la base de datos `BIOFRESCO` en MariaDB.
+4. Definir las variables de entorno (ver `.env.example`). En desarrollo basta con
+   `DB_PASSWORD`; en producción, `DJANGO_DEBUG=False`, `DJANGO_SECRET_KEY` y
+   `DJANGO_ALLOWED_HOSTS` son obligatorias.
+5. Ejecutar migraciones: `python manage.py migrate`.
+6. Crear un superusuario (`python manage.py createsuperuser`) y asignar roles a usuarios de
+   prueba.
+7. Iniciar el servidor: `python manage.py runserver`.
+
+## Configuración
+
+| Variable | Uso | Por defecto |
+|---|---|---|
+| `DJANGO_DEBUG` | Modo desarrollo | `True` |
+| `DJANGO_SECRET_KEY` | Clave de Django (obligatoria si `DEBUG` es `False`) | — |
+| `DJANGO_ALLOWED_HOSTS` | Dominios permitidos, separados por coma | vacío |
+| `DB_NAME` · `DB_USER` · `DB_PASSWORD` · `DB_HOST` · `DB_PORT` | Conexión a MariaDB | `BIOFRESCO` · `root` · vacío · `localhost` · `3306` |
+
+## Autor
+
+Proyecto académico desarrollado por [Fabián Guerra](https://github.com/FabianGuerra20).

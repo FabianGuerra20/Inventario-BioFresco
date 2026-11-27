@@ -4,11 +4,13 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates')
 STATIC_DIR = os.path.join(BASE_DIR, 'static')
 
-SECRET_KEY = 'django-insecure-pt9#(27!f)v8)em0rbbb_29ew**xu-6wc%0fw+1&@978q*^@(f'
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
-DEBUG = True
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'solo-para-desarrollo-local' if DEBUG else None)
+if not SECRET_KEY:
+    raise RuntimeError('Falta la variable de entorno DJANGO_SECRET_KEY')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [h for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h]
 
 
 
@@ -58,9 +60,11 @@ pymysql.install_as_MySQLdb()
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'BIOFRESCO',
-        'USER': 'root',
-        'PASSWORD': '123456',
+        'NAME': os.environ.get('DB_NAME', 'BIOFRESCO'),
+        'USER': os.environ.get('DB_USER', 'root'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),
+        'HOST': os.environ.get('DB_HOST', 'localhost'),
+        'PORT': os.environ.get('DB_PORT', '3306'),
     }
 }
 

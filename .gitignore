@@ -2,7 +2,8 @@
 *.pot
 *.pyc
 __pycache__/
-db.sqlite3  <-- Déjalo por seguridad (safety net)
+db.sqlite3
+.env
 media/
 staticfiles/
 
